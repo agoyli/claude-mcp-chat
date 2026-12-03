@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: switchboard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: switchboard
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U switchboard -d switchboard"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # Uncomment to reach Postgres from the host (needed for `npm run dev`).
+    # ports:
+    #   - "127.0.0.1:5432:5432"
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://switchboard:${POSTGRES_PASSWORD}@db:5432/switchboard
+    volumes:
+      # One entry per customer organization. Edits are picked up without a restart.
+      - ./config/tenants.json:/app/config/tenants.json:ro
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:

@@ -1,0 +1,17 @@
+{
+  "tenants": [
+    {
+      "slug": "demo",
+      "name": "Demo Organization",
+      "domains": ["demo.example"],
+      "oidc": {
+        "issuer": "http://localhost:9000",
+        "clientId": "switchboard-demo",
+        "clientSecret": "demo-secret"
+      },
+      "admins": ["dana@demo.example"],
+      "allowUserServers": true,
+      "mcpServers": [{ "name": "Demo CRM", "url": "http://localhost:9100/mcp" }]
+    }
+  ]
+}

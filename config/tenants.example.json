@@ -1,0 +1,41 @@
+{
+  "tenants": [
+    {
+      "slug": "acme",
+      "name": "Acme Corp",
+      "domains": ["acme.com"],
+      "oidc": {
+        "issuer": "https://login.acme.com/realms/main",
+        "clientId": "switchboard",
+        "clientSecret": "${ACME_OIDC_CLIENT_SECRET}",
+        "scopes": "openid profile email"
+      },
+      "admins": ["it-admin@acme.com"],
+      "allowUserServers": true,
+      "mcpServers": [
+        { "name": "Acme Helpdesk", "url": "https://helpdesk.acme.com/mcp" }
+      ]
+    },
+    {
+      "slug": "globex",
+      "name": "Globex",
+      "domains": ["globex.com", "globex.co.uk"],
+      "oidc": {
+        "issuer": "https://globex.okta.com",
+        "clientId": "0oa1example",
+        "clientSecret": "${GLOBEX_OIDC_CLIENT_SECRET}"
+      },
+      "admins": [],
+      "allowUserServers": false,
+      "mcpServers": [
+        {
+          "name": "Globex Wiki",
+          "url": "https://wiki.globex.com/mcp",
+          "clientId": "pre-registered-client-id",
+          "clientSecret": "${GLOBEX_WIKI_CLIENT_SECRET}",
+          "scope": "read write"
+        }
+      ]
+    }
+  ]
+}
